@@ -1,17 +1,27 @@
 <template>
-  <section id="projects" class="py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 relative z-10">
+  <section id="projects" class="py-20 sm:py-24 md:py-32 px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="container mx-auto max-w-7xl">
-      <div class="text-center mb-12 sm:mb-16 md:mb-20 section-heading" v-reveal>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-          {{ $t('projects.title') }} <span class="text-accent-blue">{{ $t('projects.titleHighlight') }}</span>
+      <!-- Section Header -->
+      <div class="mb-16 sm:mb-20 md:mb-24" v-reveal>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-blue/10 border border-accent-blue/20 mb-6">
+          <div class="w-2 h-2 rounded-full bg-accent-blue"></div>
+          <span class="text-sm font-medium text-gray-300">Portfolio</span>
+        </div>
+        
+        <h2 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+          {{ $t('projects.title') }} 
+          <span class="bg-gradient-to-r from-accent-blue via-accent-indigo to-accent-cyan bg-clip-text text-transparent">
+            {{ $t('projects.titleHighlight') }}
+          </span>
         </h2>
-        <div class="w-20 h-1 bg-accent-blue mx-auto mb-4 heading-accent-line"></div>
-        <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+        
+        <p class="text-gray-400 text-lg sm:text-xl md:text-2xl max-w-3xl leading-relaxed">
           {{ $t('projects.subtitle') }}
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 md:gap-8 lg:gap-10">
+      <!-- Projects Grid - Asymmetric Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8">
         <a
           v-for="(project, index) in projects"
           :key="index"
@@ -19,39 +29,60 @@
           target="_blank"
           rel="noopener noreferrer"
           v-reveal="index * 90"
-          class="group bg-dark-secondary/50 rounded-2xl overflow-hidden border border-gray-800 hover:border-accent-blue/50 hover-lift flex flex-col cursor-pointer"
+          :class="[
+            'group relative overflow-hidden rounded-2xl border border-gray-800/50 hover-lift card-glow cursor-pointer',
+            index === 0 || index === 4 ? 'lg:col-span-7' : 'lg:col-span-5',
+            'flex flex-col'
+          ]"
         >
-          <!-- Project Image/Visual -->
-          <div class="relative h-56 bg-gradient-to-br from-accent-blue/10 via-purple-500/10 to-pink-500/10 overflow-hidden">
-            <!-- Website Screenshot if available -->
+          <!-- Project Image -->
+          <div class="relative overflow-hidden" :class="[index === 0 || index === 4 ? 'h-72 sm:h-80 md:h-96' : 'h-64 sm:h-72 md:h-80']">
+            <!-- Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-card via-dark-card/60 to-transparent z-10 opacity-80 group-hover:opacity-70 transition-opacity duration-500"></div>
+            
+            <!-- Screenshot -->
             <img
               v-if="project.screenshot"
               :src="project.screenshot"
               :alt="`${getProjectTitle(project.key)} - ${getProjectDescription(project.key)}`"
-              class="project-image-zoom absolute inset-0 w-full h-full object-cover object-center"
+              class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
               loading="lazy"
             />
-            <!-- Fallback Icon -->
-            <div v-else class="absolute inset-0 flex items-center justify-center">
-              <div class="text-7xl opacity-30 group-hover:opacity-50 group-hover:scale-110 transition-all duration-300">
+            
+            <!-- Fallback -->
+            <div v-else class="absolute inset-0 bg-gradient-to-br from-accent-blue/20 via-accent-indigo/20 to-accent-cyan/20 flex items-center justify-center">
+              <div class="text-8xl opacity-20 group-hover:opacity-30 transition-opacity">
                 {{ project.icon }}
               </div>
             </div>
-            <!-- Overlay on hover -->
-            <div class="absolute inset-0 bg-accent-blue/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            
+            <!-- Corner Badge -->
+            <div class="absolute top-4 right-4 z-20 px-3 py-1.5 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </div>
           </div>
 
           <!-- Project Content -->
-          <div class="p-5 sm:p-6 md:p-8 flex-1 flex flex-col">
-            <h3 class="text-xl sm:text-2xl md:text-2xl font-bold text-white mb-3 sm:mb-4 group-hover:text-accent-blue transition-colors">
-              {{ getProjectTitle(project.key) }}
-            </h3>
-            <p class="text-gray-400 mb-2 flex-1 leading-relaxed">
-              {{ getProjectDescription(project.key) }}
-            </p>
-            <p v-if="project.website" class="text-accent-blue text-sm font-medium">
-              {{ project.website }}
-            </p>
+          <div class="relative z-20 p-6 sm:p-8 bg-gradient-to-br from-dark-card to-dark-secondary flex-1 flex flex-col">
+            <div class="flex-1">
+              <h3 class="text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-accent-blue transition-colors">
+                {{ getProjectTitle(project.key) }}
+              </h3>
+              
+              <p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-4">
+                {{ getProjectDescription(project.key) }}
+              </p>
+            </div>
+            
+            <!-- Website Link -->
+            <div v-if="project.website" class="flex items-center gap-2 text-accent-blue text-sm font-medium group-hover:gap-3 transition-all">
+              <span>{{ project.website }}</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
           </div>
         </a>
       </div>
