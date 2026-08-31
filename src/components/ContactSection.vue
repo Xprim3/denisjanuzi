@@ -1,8 +1,19 @@
 <template>
-    <section id="contact" class="py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-dark-secondary/30 relative z-10 overflow-x-hidden">
-      <div class="container mx-auto max-w-6xl">
+    <section id="contact" class="py-20 sm:py-24 md:py-32 px-4 sm:px-6 lg:px-8 relative z-10 overflow-x-hidden">
+      <div class="container mx-auto max-w-7xl">
+      <!-- Section Header -->
+      <div class="mb-16 sm:mb-20" v-reveal>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-cyan/10 border border-accent-cyan/20 mb-6">
+          <div class="w-2 h-2 rounded-full bg-accent-cyan"></div>
+          <span class="text-sm font-medium text-gray-300">Get in Touch</span>
+        </div>
+        
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 leading-tight">
+          {{ $t('contact.letsConnect') }}
+        </h2>
+      </div>
 
-      <div class="grid lg:grid-cols-2 gap-8 sm:gap-10 md:gap-12 lg:gap-16 items-start max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start max-w-6xl">
         <!-- Left Side - Text Content -->
         <div v-reveal>
           <div class="bg-dark-secondary/50 rounded-2xl p-6 sm:p-8 lg:p-10 border border-gray-800 hover-lift transition-colors duration-300 hover:border-accent-blue/30">

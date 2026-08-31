@@ -1,11 +1,11 @@
 <template>
   <header 
-    class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm transition-all duration-500 ease-smooth"
-    :class="scrolled ? 'shadow-lg py-0' : 'shadow-none'"
+    class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/80 backdrop-blur-md transition-all duration-500 ease-smooth border-b"
+    :class="scrolled ? 'border-gray-800/50 shadow-lg' : 'border-transparent'"
   >
     <nav 
       class="container mx-auto px-4 sm:px-6 lg:px-8 transition-all duration-500 ease-smooth"
-      :class="scrolled ? 'py-2 sm:py-2.5' : 'py-3 sm:py-4'"
+      :class="scrolled ? 'py-3 sm:py-3.5' : 'py-4 sm:py-5'"
     >
       <div class="flex items-center justify-between">
         <!-- Logo -->
@@ -35,7 +35,7 @@
           </a>
           <RouterLink
             to="/webform"
-            class="btn-primary bg-accent-blue hover:bg-accent-light text-white px-4 py-1.5 rounded-lg font-medium text-sm inline-flex items-center gap-2"
+            class="relative px-5 py-2.5 bg-gradient-to-r from-accent-blue to-accent-indigo rounded-xl font-medium text-sm overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-accent-blue/25 hover:scale-105 inline-flex items-center gap-2"
           >
             <i class="fas fa-paper-plane text-xs" aria-hidden="true"></i>
             {{ $t('nav.getQuote') }}
