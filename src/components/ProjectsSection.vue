@@ -19,7 +19,7 @@
           target="_blank"
           rel="noopener noreferrer"
           v-reveal="index * 90"
-          class="group bg-dark-secondary/50 rounded-2xl overflow-hidden border border-gray-800 hover:border-accent-blue/50 hover-lift flex flex-col cursor-pointer"
+          class="group h-full bg-dark-secondary/50 rounded-2xl overflow-hidden border border-gray-800 hover:border-accent-blue/50 hover-lift flex flex-col cursor-pointer"
         >
           <!-- Project Image/Visual -->
           <div class="relative h-56 bg-gradient-to-br from-accent-blue/10 via-purple-500/10 to-pink-500/10 overflow-hidden">
@@ -46,10 +46,10 @@
             <h3 class="text-xl sm:text-2xl md:text-2xl font-bold text-white mb-3 sm:mb-4 group-hover:text-accent-blue transition-colors">
               {{ getProjectTitle(project.key) }}
             </h3>
-            <p class="text-gray-400 mb-2 flex-1 leading-relaxed">
+            <p class="project-card-description text-gray-400 mb-2 flex-1 min-h-0 leading-relaxed">
               {{ getProjectDescription(project.key) }}
             </p>
-            <p v-if="project.website" class="text-accent-blue text-sm font-medium">
+            <p v-if="project.website" class="text-accent-blue text-sm font-medium mt-auto shrink-0">
               {{ project.website }}
             </p>
           </div>
@@ -155,3 +155,13 @@ const getProjectDescription = (key: string) => {
   return t(`projects.${key}.description`)
 }
 </script>
+
+<style scoped>
+.project-card-description {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+</style>
