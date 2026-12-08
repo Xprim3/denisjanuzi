@@ -83,6 +83,15 @@ interface Project {
 
 const projects: Project[] = [
   {
+    key: 'yummyPita',
+    technologies: [],
+    icon: '🥙',
+    liveUrl: 'https://yummy-six-pi.vercel.app',
+    githubUrl: undefined,
+    screenshot: '/yummy-pita.png',
+    website: 'yummy-six-pi.vercel.app'
+  },
+  {
     key: 'digitalMenu',
     technologies: [],
     icon: '🍽️',
