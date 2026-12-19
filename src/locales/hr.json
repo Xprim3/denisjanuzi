@@ -51,6 +51,10 @@
       "title": "Digitalni meni",
       "description": "Moderna web stranica digitalnog menija koja pruža interaktivno iskustvo uz jednostavnu navigaciju i lijep prikaz."
     },
+    "digmenu": {
+      "title": "Digmenu - QR digitalni meni SaaS",
+      "description": "SaaS platforma za restorane za izradu i upravljanje digitalnim menijima putem QR koda, s AI uvozom menija, prijevodima, poboljšanjem fotografija i live nadzornom pločom."
+    },
     "adria": {
       "title": "Adria - Ristorante i Pizza",
       "description": "Web stranica restorana koja prikazuje autentičnu talijansku kuhinju, meni i iskustvo objedovanja."
