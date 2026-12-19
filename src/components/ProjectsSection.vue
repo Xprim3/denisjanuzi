@@ -60,16 +60,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
-
-const screenshotErrors = ref<Record<number, boolean>>({})
-
-const handleScreenshotError = (event: Event, index: number) => {
-  screenshotErrors.value[index] = true
-}
 
 interface Project {
   key: string
@@ -82,6 +75,15 @@ interface Project {
 }
 
 const projects: Project[] = [
+  {
+    key: 'digmenu',
+    technologies: [],
+    icon: '🍽️',
+    liveUrl: 'https://www.digmenu.app',
+    githubUrl: undefined,
+    screenshot: '/digmenu.png',
+    website: 'www.digmenu.app'
+  },
   {
     key: 'yummyPita',
     technologies: [],

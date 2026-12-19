@@ -51,6 +51,10 @@
       "title": "Menu Digjitale",
       "description": "Një faqe moderne për menu digjitale që ofron përvojë interaktive me navigim të lehtë dhe prezantim të bukur."
     },
+    "digmenu": {
+      "title": "Digmenu - Menu Digjitale QR",
+      "description": "Një platformë SaaS për restorante për të krijuar dhe menaxhuar menu digjitale me kod QR, me import menu me AI, përkthime, përmirësim fotosh dhe panel live."
+    },
     "adria": {
       "title": "Adria - Ristorante dhe Pizza",
       "description": "Një faqe restoranti që prezanton kuzhinë autentike italiane, menunë dhe përvojën e ngrënies."
