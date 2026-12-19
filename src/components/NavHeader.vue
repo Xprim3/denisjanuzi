@@ -1,11 +1,11 @@
 <template>
   <header 
-    class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm transition-all duration-500 ease-smooth"
-    :class="scrolled ? 'shadow-lg py-0' : 'shadow-none'"
+    class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm transition-[box-shadow,background-color] duration-300 ease-smooth"
+    :class="scrolled ? 'shadow-lg' : 'shadow-none'"
   >
     <nav 
-      class="container mx-auto px-4 sm:px-6 lg:px-8 transition-all duration-500 ease-smooth"
-      :class="scrolled ? 'py-2 sm:py-2.5' : 'py-3 sm:py-4'"
+      class="container mx-auto px-4 sm:px-6 lg:px-8 md:transition-[padding] md:duration-300 ease-smooth"
+      :class="scrolled ? 'py-3 md:py-2.5' : 'py-3 md:py-4'"
     >
       <div class="flex items-center justify-between">
         <!-- Logo -->
@@ -115,7 +115,8 @@ const handleScroll = () => {
 }
 
 onMounted(() => {
-  window.addEventListener('scroll', handleScroll)
+  handleScroll()
+  window.addEventListener('scroll', handleScroll, { passive: true })
 })
 
 onUnmounted(() => {
